@@ -8,6 +8,7 @@ class RequestModel(BaseModel):
     model_name :str
     model_provider:str
     messages :str
+    system_prompt :str
     allow_search :bool
 
 
@@ -30,6 +31,7 @@ def chat(request: RequestModel):
     response = get_response(
         llm_id=request.model_name,
         query=request.messages,
+        system_prompt=request.system_prompt,
         allow_search=request.allow_search,
         provider=request.model_provider
     )

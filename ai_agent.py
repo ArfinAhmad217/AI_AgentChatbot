@@ -26,7 +26,7 @@ Tavily_api_key = os.getenv("TAVILY_API_KEY")
 # Step 3: Set Up  Agent with Search tool functionality
 
 
-def get_response(llm_id, query, allow_search, provider): 
+def get_response(llm_id, query, allow_search, system_prompt, provider): 
     if provider == "OpenAI":
         llm = ChatOpenAI(model=llm_id)
 
@@ -40,10 +40,11 @@ def get_response(llm_id, query, allow_search, provider):
     agent = create_react_agent(
         model=llm,
         tools=tools,
-        
+        prompt=system_prompt
     )   
     state = {
         "messages": [
+            ("system", system_prompt),
             ("user", query)
         ]
     }
