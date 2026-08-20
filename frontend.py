@@ -8,7 +8,7 @@ st.write("Welcome to the AI Chatbot Agents interface.")
 
 system_prompt = st.text_area("Define Your AI Agent", height =70, placeholder="You are a helpful assistant.")
 
-Model_Name_GROQ = ["llama-70b-8192", "mixtral-8x7b", "llama-3.3-70b-versatile"]
+Model_Name_GROQ = ["llama-70b-8192", "mixtral-8x7b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant",]
 Model_Name_OpenAI = ["gpt-4o-mini"]
 
 provider = st.radio("Select Model Provider", ["Groq", "OpenAI"])

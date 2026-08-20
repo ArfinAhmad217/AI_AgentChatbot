@@ -16,7 +16,7 @@ class RequestModel(BaseModel):
 
 app = FastAPI(title="Langraph AI  Agent")
 
-ALLOWED_MODELS = ["llama-70b-8192", "mixtral-8x7b", "gpt-4o-mini", "llama-3.3-70b-versatile"]
+ALLOWED_MODELS = ["llama-70b-8192", "mixtral-8x7b", "gpt-4o-mini", "llama-3.3-70b-versatile", "llama-3.1-8b-instant",]
 
 @app.post("/chat")
 def chat(request: RequestModel):
